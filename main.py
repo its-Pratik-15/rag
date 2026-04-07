@@ -31,7 +31,7 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 INDEX_DIR = Path("faiss_index")
 ALLOWED_EXTENSIONS = {".pdf", ".txt"}
 
-embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+embeddings = HuggingFaceEmbeddings(model_name="BAAI/bge-base-en")
 
 vector_store = None  # will hold the FAISS index after upload
 query_cache: dict[str, dict] = {}
@@ -79,11 +79,13 @@ def get_qa_chain(store, k: int = 3):
     prompt = PromptTemplate(
         input_variables=["context", "question"],
         template=(
-            "You are a helpful RAG assistant. Use only the context below to answer the question.\n"
-            "If the answer is not in the context, say exactly: I don't know based on the provided documents.\n\n"
-            "Context:\n{context}\n\n"
-            "Question: {question}\n"
-            "Answer clearly and concisely."
+                "You are a number theory assistant.\n"
+                "Use the provided context to answer the question.\n"
+                "If the answer is partially present, try to explain it using the context.\n"
+                "Only say 'I don't know based on the provided documents' if absolutely nothing relevant is found.\n"
+                "Context:{context}\n"
+                "Question: {question}\n"
+                "Answer in clear, exam-style explanation.\n"
         ),
     )
     
